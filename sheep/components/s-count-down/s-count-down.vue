@@ -70,13 +70,20 @@
 				day: "00",
 				hour: "00",
 				minute: "00",
-				second: "00"
+				second: "00",
+				timer: null
 			};
 		},
 		created: function() {
 			this.show_time();
 		},
 		mounted: function() {},
+		beforeUnmount: function() {
+			if (this.timer) {
+				clearInterval(this.timer);
+				this.timer = null;
+			}
+		},
 		methods: {
 			show_time: function() {
 				let that = this;
@@ -117,7 +124,7 @@
 					}
 				}
 				runTime();
-				setInterval(runTime, 1000);
+				this.timer = setInterval(runTime, 1000);
 			}
 		}
 	};
